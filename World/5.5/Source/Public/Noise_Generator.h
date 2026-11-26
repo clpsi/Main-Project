@@ -52,6 +52,21 @@ public:
         float WorldY
     );
 
+    /*
+     * Returns normalized final terrain height in [0,1].
+     *
+     * Uses the theoretical minimum and maximum
+     * of the complete terrain height calculation.
+     */
+    static float GetNormalizedHeight(
+        float WorldX,
+        float WorldY
+    );
+
+    static float NormalizeHeight(
+        float HeightInCentimeters
+    );
+
 
 private:
 
