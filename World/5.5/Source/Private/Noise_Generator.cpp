@@ -1024,3 +1024,103 @@ float FNoise_Generator::GetHeight(
         * TerrainConfig::HeightScale
         * 100.0f;
 }
+
+// ============================================================================
+// NORMALIZED TERRAIN HEIGHT
+// ============================================================================
+
+float FNoise_Generator::GetNormalizedHeight(
+    float WorldX,
+    float WorldY
+)
+{
+    // ========================================================================
+    // FINAL TERRAIN HEIGHT
+    // ========================================================================
+
+    const float Height =
+        GetHeight(
+            WorldX,
+            WorldY
+        );
+
+
+    // ========================================================================
+    // CONVERT BACK TO TERRAIN UNITS
+    // ========================================================================
+
+    const float TerrainValue =
+        Height /
+        (TerrainConfig::HeightScale * 100.0f);
+
+
+    // ========================================================================
+    // THEORETICAL HEIGHT RANGE
+    // ========================================================================
+
+    const float MinimumHeight =
+        TerrainConfig::ContinentMinHeight
+        - TerrainConfig::ValleyDepth
+        - FMath::Abs(TerrainConfig::DetailHeight);
+
+    const float MaximumHeight =
+        TerrainConfig::ContinentMaxHeight
+        + TerrainConfig::MountainHeight
+        + FMath::Abs(TerrainConfig::DetailHeight);
+
+
+    // ========================================================================
+    // NORMALIZATION
+    // ========================================================================
+
+    const float NormalizedHeight =
+        (TerrainValue - MinimumHeight) /
+        (MaximumHeight - MinimumHeight);
+
+
+    return FMath::Clamp(
+        NormalizedHeight,
+        0.0f,
+        1.0f
+    );
+}
+
+float FNoise_Generator::NormalizeHeight(
+    float HeightInCentimeters
+)
+{
+    const float TerrainValue =
+        HeightInCentimeters /
+        (TerrainConfig::HeightScale * 100.0f);
+
+
+    // ========================================================================
+    // THEORETICAL HEIGHT RANGE
+    // ========================================================================
+
+    const float MinimumHeight =
+        TerrainConfig::ContinentMinHeight
+        - TerrainConfig::ValleyDepth
+        - FMath::Abs(TerrainConfig::DetailHeight);
+
+    const float MaximumHeight =
+        TerrainConfig::ContinentMaxHeight
+        + TerrainConfig::MountainHeight
+        + FMath::Abs(TerrainConfig::DetailHeight);
+
+
+    // ========================================================================
+    // NORMALIZATION
+    // ========================================================================
+
+    const float NormalizedHeight =
+        (TerrainValue - MinimumHeight) /
+        (MaximumHeight - MinimumHeight);
+
+
+    return FMath::Clamp(
+        NormalizedHeight,
+        0.0f,
+        1.0f
+    );
+}
