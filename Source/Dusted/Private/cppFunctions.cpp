@@ -50,7 +50,6 @@
 #include "Containers/Array.h"
 #include "CollisionQueryParams.h"
 #include "Components/PrimitiveComponent.h"
-//D:\Programs\UE_5.4\Engine\Plugins\Runtime\GeometryScripting\Source\GeometryScriptingCore\Private
 
 
 
