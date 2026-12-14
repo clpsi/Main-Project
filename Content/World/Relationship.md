@@ -1,0 +1,27 @@
+```mermaid
+erDiagram
+    TerrainConfig.h }|--|{ Noise_Generator.cpp : "dictates"
+    Noise_Generator.cpp }|--|{ Chunk_Generator.cpp : "dictates"
+    Chunk_Generator_Component.cpp }|--|{ Grid_Manager : "helps"
+    Chunk_Generator.cpp }|--|{ Chunk_Generator_Component.cpp : "exposes"
+    M_PMC_Auto }|--|{ Grid_Manager : "renders"
+    AsyncPMC.cpp }|--|{ Grid_Manager : "optimizes"
+    Infrastructure_Generator }|--|{ Infrastructure_Component : "exposes"
+    Infrastructure_Component }|--|{ Grid_Manager :  "helps"
+
+    Weather_Controller }|--|{ MC_Weather_Collection : "updates"
+    MC_Weather_Collection }|--|{ optional_M_Weather_Painter : "dictates"
+    MC_Weather_Collection }|--|{ M_Weather_Clouds : "dictates"
+    optional_M_Weather_Painter }|--|{ M_Weather_Clouds : "adds to"
+    RT_Weather }|--|{ M_Weather_Clouds : "dictates"
+    RT_Clouds }|--|{ M_Weather_Clouds : "draws"
+    Noise_Generator.cpp }|--|{ WeatherNoiseShader.cpp : "dictates"
+    WeatherNoiseShader.cpp }|--|{ Weather_BPL.cpp : "exposes"
+    WeatherNoiseShader.cpp }|--|{ CloudGenerationShader.cpp : "dictates"
+    CloudGenerationShader.cpp }|--|{ Weather_BPL.cpp : "exposes"
+    WeatherNoise.usf }|--|{ WeatherNoiseShader.cpp : "uses"
+    CloudGeneration.usf }|--|{ CloudGenerationShader.cpp : "uses"
+    Weather_Controller }|--|{ Weather_BPL.cpp : "dictates" 
+    WeatherBPL.cpp }|--|{ RT_Weather : "draws"
+    Weather_BPL.cpp }|--|{ RT_Clouds : "draws"
+```
