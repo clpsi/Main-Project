@@ -8,4 +8,5 @@ erDiagram
     Build_Camera }|--|{ Tools : "spawns"
     Tools ||..o| Vehicle : "changes"
     Tool_Interface }|--|{ Tools : "supports"
+    cppFunctions.cpp }|--|{ build_controller_component : "uses"
 ```
