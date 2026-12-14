@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
     build_controller_component }|--|{ Camera_Interface : "supports"
     build_base_component }|--|{ Vehicle_Interface : "supports"
@@ -7,3 +8,4 @@ erDiagram
     Build_Camera }|--|{ Tools : "spawns"
     Tools ||..o| Vehicle : "changes"
     Tool_Interface }|--|{ Tools : "supports"
+```
